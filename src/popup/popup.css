@@ -154,6 +154,16 @@ a.button {
     display: none;
 }
 
+.button-row {
+    display: flex;
+    flex-direction: row;
+    gap: 0;
+}
+
+.button-row .button {
+    flex: 1;
+}
+
 #selected, #document {
     flex:1;
 }

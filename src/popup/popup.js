@@ -24,6 +24,7 @@ cm.on("cursorActivity", (cm) => {
 });
 document.getElementById("download").addEventListener("click", download);
 document.getElementById("downloadSelection").addEventListener("click", downloadSelection);
+document.getElementById("copy").addEventListener("click", copy);
 
 const defaultOptions = {
     includeTemplate: false,
@@ -209,6 +210,23 @@ async function downloadSelection(e) {
     e.preventDefault();
     if (cm.somethingSelected()) {
         await sendDownloadMessage(cm.getSelection());
+    }
+}
+
+// event handler for copy button
+async function copy(e) {
+    e.preventDefault();
+    try {
+        await navigator.clipboard.writeText(cm.getValue());
+        // Provide visual feedback
+        const button = e.target;
+        const originalText = button.textContent;
+        button.textContent = "Copied!";
+        setTimeout(() => {
+            button.textContent = originalText;
+        }, 1500);
+    } catch (err) {
+        console.error('Failed to copy text: ', err);
     }
 }
 
